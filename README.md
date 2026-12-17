@@ -1,9 +1,5 @@
-# Alderport
+# Alderport starter
 
-A fictional waterfront planning register for a web data and 3D visualization workshop. All records are invented. You can use these pages to test data collection.
+Use Node 22.12+ with npm. Run `npm ci`, then `npm run dev`. This branch is a blank Vite canvas for an on-camera build. The finished reference viewer and [collection instructions](https://github.com/ByteGrad/alderport/tree/main#collect-the-same-records-with-bright-data-scraper-studio) are on main.
 
-* [Original table](https://bytegrad.github.io/alderport/register/)
-* [Same records as cards](https://bytegrad.github.io/alderport/redesign/)
-* [Amended plan](https://bytegrad.github.io/alderport/revision/)
-
-Coordinates are in local meters. Each row describes the center, footprint and height of a tower. There are no real properties or planning decisions here.
+Use prompts/swarm.txt in Codex. The data worker must finish src/data.js before npm run import works. Read CONTRACT.md first. The sample records and three register pages are fictional. They may be used for testing. Bright Data sponsors the demo.
