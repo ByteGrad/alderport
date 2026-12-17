@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Alderport · North Quay</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main id="scene"></main>
+    <header>
+      <div class="brand"><b>≋</b> Alderport <span>North Quay</span></div>
+      <div class="tools">
+        <button id="night">Dusk</button><button id="flight">Fly in</button
+        ><button id="view">Terrace</button>
+      </div>
+    </header>
+    <aside id="card" hidden></aside>
+    <footer>
+      <div class="read">
+        <div><small id="source"></small><strong id="report"></strong></div>
+        <button id="line">Sightline</button>
+      </div>
+      <div class="row">
+        <nav>
+          <button data-stage="0">Existing</button
+          ><button data-stage="1">Proposed</button
+          ><button data-stage="2">Revised</button>
+        </nav>
+        <label
+          ><output>2026</output
+          ><input
+            type="range"
+            min="1978"
+            max="2026"
+            value="2026"
+            aria-label="Existing buildings by year"
+        /></label>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
