@@ -1,7 +1,8 @@
 node_modules/
-.runs/
 dist/
-.env*
 .DS_Store
-public/live*.json
-public/live*.tmp
+.vite/
+
+.env*
+.runs/
+*.tmp

@@ -1,0 +1,63 @@
+Build a beautiful, interactive 3D city visualization called Alderport from scratch using Three.js, JavaScript and Vite.
+
+The goal is to visualize an existing waterfront neighborhood and determine whether three proposed skyscrapers would obstruct the view of a lighthouse from an apartment terrace.
+
+Create a new project called alderport. You are the main coordinating agent. Spawn exactly three subagents and have them work in parallel.
+
+SUBAGENT 1 — Data & Mathematics
+
+Build the data processing and validation system. Implement a line-of-sight algorithm that mathematically determines whether a building obstructs the view from the apartment to the lighthouse. Include automated tests.
+
+SUBAGENT 2 — Architecture
+
+Build a procedural skyscraper generator. Generate realistic buildings based on their height, dimensions and number of floors. Include detailed windows, glass facades, rooftop structures and architectural variation. Use warm copper-colored facades for proposed buildings.
+
+SUBAGENT 3 — Environment
+
+Build the surrounding environment, including realistic water, streets, trees, sidewalks, atmospheric lighting, shadows, sky and a red-and-white striped lighthouse with an illuminated beacon. Include daylight and dusk modes.
+
+MAIN AGENT — Coordination & Integration
+
+Coordinate the three subagents, assign them separate files to prevent conflicts, and integrate their work into a complete application.
+
+Build a polished, minimal user interface with:
+
+- Interactive 3D camera controls
+- Aerial and apartment terrace views
+- Smooth cinematic camera transitions
+- Existing, Proposed and Revised building views
+- A historical timeline slider
+- A visual line-of-sight indicator
+- Selectable buildings with detailed information
+- A clear indication of whether the lighthouse is visible
+
+DATA REQUIREMENTS
+
+I will separately collect the building data using Bright Data Scraper Studio. Do not scrape any websites yourself.
+
+The application should accept JSON records with the following fields:
+
+id, name, status, use, year, height_m, floors, east_m, north_m, width_m, depth_m.
+
+There will be 21 buildings, including 18 existing buildings with status Built and 3 with status Proposed.
+
+Generate temporary sample data for development until I provide the actual JSON files. Support importing the original plan and the revised plan separately.
+
+SHARED COORDINATE SYSTEM
+
+All agents must use the same coordinate system.
+
+- One Three.js unit equals one meter.
+- Positive X is east, negative Z is north, and Y is height.
+- Apartment camera position: [-36, 48, 0].
+- Lighthouse beacon position: [72, 30, -900].
+- Waterfront begins at north 680 meters.
+- Use a 28-degree field of view from the terrace.
+
+DESIGN DIRECTION
+
+Make this look like a premium architectural visualization. Aim for realistic proportions, detailed geometry, beautiful lighting and a cinematic atmosphere. Avoid a cartoon or low-poly aesthetic.
+
+Prioritize visual quality and smooth performance.
+
+Once all three subagents have completed their work, integrate everything, launch the application locally, inspect the visual result, run the tests and fix any issues.

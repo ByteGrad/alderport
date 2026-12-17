@@ -1,5 +1,44 @@
 [
   {
+    "id": "AP-19",
+    "name": "Foundry Square",
+    "status": "Proposed",
+    "use": "Office",
+    "year": 2028,
+    "height_m": 118,
+    "floors": 28,
+    "east_m": -45,
+    "north_m": 220,
+    "width_m": 42,
+    "depth_m": 44
+  },
+  {
+    "id": "AP-20",
+    "name": "Linden Tower",
+    "status": "Proposed",
+    "use": "Mixed use",
+    "year": 2030,
+    "height_m": 137,
+    "floors": 37,
+    "east_m": 29,
+    "north_m": 400,
+    "width_m": 42,
+    "depth_m": 40
+  },
+  {
+    "id": "AP-21",
+    "name": "East Pier Residences",
+    "status": "Proposed",
+    "use": "Housing",
+    "year": 2029,
+    "height_m": 91,
+    "floors": 27,
+    "east_m": 68,
+    "north_m": 600,
+    "width_m": 40,
+    "depth_m": 36
+  },
+  {
     "id": "AP-01",
     "name": "Ropewalk House",
     "status": "Built",
@@ -232,44 +271,5 @@
     "north_m": 600,
     "width_m": 36,
     "depth_m": 42
-  },
-  {
-    "id": "AP-19",
-    "name": "Foundry Square",
-    "status": "Proposed",
-    "use": "Office",
-    "year": 2028,
-    "height_m": 118,
-    "floors": 28,
-    "east_m": -45,
-    "north_m": 220,
-    "width_m": 42,
-    "depth_m": 44
-  },
-  {
-    "id": "AP-20",
-    "name": "Linden Tower",
-    "status": "Proposed",
-    "use": "Mixed use",
-    "year": 2030,
-    "height_m": 137,
-    "floors": 37,
-    "east_m": 29,
-    "north_m": 400,
-    "width_m": 42,
-    "depth_m": 40
-  },
-  {
-    "id": "AP-21",
-    "name": "East Pier Residences",
-    "status": "Proposed",
-    "use": "Housing",
-    "year": 2029,
-    "height_m": 91,
-    "floors": 27,
-    "east_m": 68,
-    "north_m": 600,
-    "width_m": 40,
-    "depth_m": 36
   }
 ]

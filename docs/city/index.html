@@ -2,43 +2,174 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Alderport · North Quay</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-DHxqUPN6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BIoFqI83.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#17232e" />
+    <title>Alderport · Waterfront sightline study</title>
+    <link rel="icon" href="/alderport/city/assets/mark-DaiV-J-f.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/alderport/city/assets/index-BNJXlASw.js"></script>
+    <link rel="stylesheet" crossorigin href="/alderport/city/assets/index-CZmU4Psy.css">
   </head>
   <body>
-    <main id="scene"></main>
+    <canvas
+      id="city"
+      tabindex="0"
+      aria-label="Interactive city. Drag to orbit, scroll to zoom, shift-drag to pan. Select a building for details."
+    ></canvas>
+    <div class="vignette"></div>
+    <div id="overlay" aria-hidden="true">
+      <svg id="sightline" width="100%" height="100%">
+        <line id="lineShadow" />
+        <line id="behind" />
+        <line id="ahead" />
+      </svg>
+      <div id="origin" class="pin">
+        <span class="tag"><i data-icon="home"></i>Apartment</span>
+      </div>
+      <div id="destination" class="pin">
+        <span class="tag"><i data-icon="lighthouse"></i>Lighthouse</span>
+      </div>
+      <div id="impact"><i data-icon="close"></i></div>
+      <div id="tracked" class="pin" hidden><span class="tag"></span></div>
+    </div>
     <header>
-      <div class="brand"><b>≋</b> Alderport <span>North Quay</span></div>
-      <div class="tools">
-        <button id="night">Dusk</button><button id="flight">Fly in</button
-        ><button id="view">Terrace</button>
+      <div class="wordmark"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='44'%20height='44'%20viewBox='0%200%2042%2042'%20fill='%23ffffff'%3e%3cpath%20d='M1%2034%2014%208l5%202-12%2024zm10%200L25%203l4%209-10%2022zm13%200%207.5-17L40%2034h-6l-2.7-5.8-2.5%205.8z'/%3e%3c/svg%3e" width="36" height="36" alt="" />Alderport</div>
+      <div class="seg glass" id="plans" role="group" aria-label="Building plan">
+        <button data-plan="existing" aria-pressed="true">Existing</button>
+        <button data-plan="proposed">Proposed</button>
+        <button data-plan="revised">Revised</button>
+      </div>
+      <div class="utilities">
+        <div class="seg glass" id="lighting" role="group" aria-label="Lighting">
+          <button aria-pressed="true" aria-label="Daylight" title="Daylight" data-time="day">
+            <i data-icon="sun"></i>
+          </button>
+          <button aria-label="Dusk" title="Dusk" data-time="dusk"><i data-icon="moon"></i></button>
+        </div>
+        <button class="glass" id="import" title="Import building data" aria-label="Import data">
+          <i data-icon="upload"></i><span>Import</span>
+        </button>
       </div>
     </header>
-    <aside id="card" hidden></aside>
-    <footer>
-      <div class="read">
-        <div><small id="source"></small><strong id="report"></strong></div>
-        <button id="line">Sightline</button>
+    <nav class="tools" aria-label="Scene controls">
+      <button id="compass" class="glass" title="Face north" aria-label="Face north">
+        <svg viewBox="0 0 52 52" id="heading" aria-hidden="true">
+          <text fill="white" x="26" y="12" font-size="9" font-weight="680" text-anchor="middle">N</text>
+          <path d="M26 15 31 28 26 26 21 28Z" fill="#ff985e" />
+          <path d="M26 42 21 28 26 26 31 28Z" fill="#fff" />
+        </svg>
+      </button>
+      <div class="glass zoom">
+        <button id="zoomIn" title="Zoom in (+)" aria-label="Zoom in"><i data-icon="plus"></i></button>
+        <button id="zoomOut" title="Zoom out (−)" aria-label="Zoom out"><i data-icon="minus"></i></button>
       </div>
-      <div class="row">
-        <nav>
-          <button data-stage="0">Existing</button
-          ><button data-stage="1">Proposed</button
-          ><button data-stage="2">Revised</button>
-        </nav>
-        <label
-          ><output>2026</output
-          ><input
+      <button id="reset" class="glass" aria-label="Reset camera" title="Reset camera (R)">
+        <i data-icon="locate"></i>
+      </button>
+      <button id="buildings" class="glass" aria-label="Browse buildings" title="Browse buildings">
+        <i data-icon="buildings"></i>
+      </button>
+      <button id="help" class="glass" aria-label="Help" title="Help & controls">
+        <i data-icon="help"></i>
+      </button>
+    </nav>
+
+    <aside class="glass" id="info" hidden aria-label="Building information">
+      <div class="panel-top">
+        <button id="back" class="small"><i data-icon="back"></i>All buildings</button>
+        <strong id="listTitle">Buildings</strong>
+        <button class="close" id="closeInfo" aria-label="Close building panel">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div id="list"></div>
+      <div id="detail">
+        <div class="kicker" id="kind"></div>
+        <h2 id="name"></h2>
+        <p id="use"></p>
+        <dl id="specs"></dl>
+        <button class="primary" id="focus"><i data-icon="reset"></i>Focus on building</button>
+      </div>
+    </aside>
+
+    <div id="status" class="glass">
+      <div aria-live="polite">
+        <div class="kicker">Lighthouse view</div>
+        <div id="verdict"><i></i><strong></strong></div>
+        <button id="reason" title="View obstruction details"></button>
+      </div>
+      <div class="separator"></div>
+      <label id="switch"
+        ><i data-icon="route"></i>Sightline<input
+          type="checkbox"
+          role="switch"
+          checked
+          id="lineToggle" /><span></span
+      ></label>
+    </div>
+    <footer>
+      <div class="seg glass" id="views" role="group" aria-label="Camera view">
+        <button data-view="aerial" aria-pressed="true"><i data-icon="aerial"></i>Aerial</button>
+        <button data-view="terrace"><i data-icon="terrace"></i>Terrace</button>
+      </div>
+      <div class="glass" id="timeline">
+        <div class="date"><i data-icon="clock"></i><output id="year" for="slider">2030</output></div>
+        <div id="scale">
+          <div id="ticks"></div>
+          <input
             type="range"
-            min="1978"
-            max="2026"
-            value="2026"
-            aria-label="Existing buildings by year"
-        /></label>
+            min="1894"
+            max="2030"
+            value="2030"
+            id="slider"
+            aria-label="Historical timeline"
+          />
+          <div id="years"></div>
+        </div>
       </div>
     </footer>
+
+    <dialog id="importDialog" class="glass">
+      <button class="close" aria-label="Close import dialog"><i data-icon="close"></i></button>
+      <h2>Import building data</h2>
+      <p>
+        Load each plan as a JSON file with 18 built and 3 proposed buildings. The existing view uses the
+        built records from the original plan.
+      </p>
+      <div id="files"></div>
+      <div id="feedback" role="alert"></div>
+      <p class="note">Files stay in this browser. Download the default plans to see the required format.</p>
+      <div class="actions">
+        <button id="restore" class="small">Restore default plans</button>
+        <button class="primary" id="done">Done</button>
+      </div>
+    </dialog>
+    <dialog id="guide" class="glass">
+      <button class="close" aria-label="Close help"><i data-icon="close"></i></button>
+      <h2>Explore Alderport</h2>
+      <p id="source"></p>
+      <dl>
+        <dt>Orbit or look around</dt>
+        <dd>Drag or arrow keys</dd>
+        <dt>Pan in aerial view</dt>
+        <dd>Shift + drag</dd>
+        <dt>Zoom</dt>
+        <dd>Scroll, pinch or + / −</dd>
+        <dt>Inspect a building</dt>
+        <dd>Click or tap</dd>
+        <dt>Reset camera</dt>
+        <dd>R</dd>
+      </dl>
+      <p>
+        Compare the completed plans with the switch at the top. Drag the year back to see only buildings
+        completed by that year.
+      </p>
+      <p>
+        The sightline runs from the terrace at 48 m to the beacon at 30 m. It tests the rectangular envelope
+        of each study building. The surrounding city is illustrative.
+      </p>
+    </dialog>
+    <div id="loading">
+      <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='44'%20height='44'%20viewBox='0%200%2042%2042'%20fill='%23ffffff'%3e%3cpath%20d='M1%2034%2014%208l5%202-12%2024zm10%200L25%203l4%209-10%2022zm13%200%207.5-17L40%2034h-6l-2.7-5.8-2.5%205.8z'/%3e%3c/svg%3e" alt="" width="42" height="42" /><span>Preparing Alderport…</span>
+    </div>
   </body>
 </html>

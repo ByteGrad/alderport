@@ -1,0 +1,15 @@
+Let's connect our 3D city to this public planning register:
+
+https://bytegrad.github.io/alderport/register/
+
+Use Bright Data Scraper Studio through the Bright Data CLI to create and run a custom Discovery scraper for this page.
+
+Extract every building, including the proposed ones, with all the information our 3D city needs. Preserve the exact coordinates and dimensions.
+
+Save the extracted data as register.json, validate it against our existing data format and use it to populate the original building plan in our app. Leave the revised plan untouched.
+
+Show me the live scraper command and its output, the Collector ID, a nicely formatted JSON example for Linden Tower and a summary of how many buildings you found.
+
+Keep the scraper so we can reuse it later. Start the app in the Existing view.
+
+The Bright Data CLI is already authenticated. Use @brightdata/cli@0.4.3 through npx and run everything yourself.
